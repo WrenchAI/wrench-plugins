@@ -130,7 +130,7 @@ in one PR and map to specific ACs. No task should exist without an AC.
 
 ```
 Task 1: [Name]
-Owner:             [Willem / Jeong / Muhammad / Frontend Developer]
+Owner:             [product owner / engineering owner / role from docs/context/company.md]
 AC coverage:       [AC-1, AC-2]
 Depends on:        [None / Task N]
 Scope estimate:    [Small / Medium / Large]
@@ -240,11 +240,11 @@ fail the pre-ship checklist is a defect — it ships as a bug.*
 
 Required if this spec introduces a new API endpoint, changes a data contract,
 or affects any downstream consumer (frontend, data pipeline, other services).
-This section is what Willem writes on the Notion project page before merge.
+This section is what the project technical owner writes on the Notion project page before merge.
 No handoff written = Tier 1 miss on that deploy.
 
 ```
-Consumer:           [who is affected — frontend, Jeong's pipeline, Muhammad]
+Consumer:           [who is affected — teams, roles, and product areas]
 Contract change:    [what changed — new field, removed field, renamed endpoint]
 Migration required: [Yes / No — if Yes, describe]
 Backward compat:    [Yes / No]
@@ -265,8 +265,27 @@ without Dan approval logged on this page.
 - [ ] 7-day post-deploy soak: zero rollbacks, zero linked bugs, zero reports
       in #assistant-feedback traceable to this feature
 - [ ] UX states (loading, empty, error) verified by Dan or designated reviewer
-- [ ] Data dictionary updated if any schema changed (Jeong, within 5 biz days)
-- [ ] Architecture decision recorded if architectural change was made (Willem)
+- [ ] Data dictionary updated if any schema changed (current data engineering owner, within 5 business days)
+- [ ] Architecture decision recorded if an architectural change was made (current technical decision owner)
+
+---
+
+## Test Seams and Delivery Slices
+
+Before finalizing the test plan, identify the highest existing boundary where a test can
+observe the behavior described by the acceptance criteria. Prefer a seam already used by
+the product and its tests; avoid adding another seam unless the current ones cannot verify
+the required behavior. Name the behavior each test observes and explain any proposed new
+seam.
+
+Break the task list into small end-to-end increments that each produce behavior someone
+can demonstrate or verify on its own. Keep every task mapped to one or more acceptance
+criteria, and state only the real dependencies that block starting it.
+
+For a broad mechanical change that cannot be delivered as independently verifiable
+end-to-end increments, describe a safe sequence: introduce the new form alongside the old
+one, migrate callers in bounded groups while both work, then remove the old form after the
+migration is verified. Include the verification gate for each stage.
 
 ---
 
@@ -282,6 +301,15 @@ Before a spec is marked "Ready for Engineering" in Notion, verify all eight:
 6. Cypress Test Plan exists with at least one test case per AC
 7. UX Considerations addresses loading, empty, and error states explicitly
 8. Definition of Done checklist is present and all items unchecked
+9. Test plan names the highest suitable existing seam and observes external behavior;
+   each task is independently verifiable or a staged plan explains the gates for a broad
+   mechanical change
 
 If any item is missing: the spec is incomplete. Add a Notion comment
 identifying the gap. Do not move to "Ready for Engineering" until resolved.
+
+## Source Provenance
+
+- Adapted from `mattpocock/skills` at `fe3b143d813e0d9f0b22531e4e4c5f239745d643`:
+  `skills/engineering/to-spec/SKILL.md` and `skills/engineering/to-tickets/SKILL.md`
+  (MIT, Copyright (c) 2026 Matt Pocock).
