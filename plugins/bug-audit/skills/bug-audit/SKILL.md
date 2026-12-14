@@ -273,4 +273,4 @@ requirements so the pattern is caught at spec time, not at audit time.
 - Feature spec: `skills/feature-spec/SKILL.md`
 - Test health standards: `docs/standards/testing/test-health.md`
 - UX principles: `skills/wrench-ux-constitution/SKILL.md`
-- Quality KPIs: Willem and Jeong performance pages in Notion
+- Quality KPIs: CTO and Data Engineering role scorecards in Notion (both seats vacant); prior individual pages are historical
