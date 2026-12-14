@@ -246,8 +246,8 @@ Additional channel guidance:
 
 Include this section whenever model grade or AUC data is available.
 
-> Before quoting any grade, AUC or lift, run `check-model-health` (`skills/check-model-health/SKILL.md`):
-> quote only holdout numbers with their interval and positive count, at evidence weight 1.0.
+> Before quoting any grade, AUC or lift, use only holdout numbers with their confidence interval
+> and positive count, at evidence weight 1.0.
 
 **Grade interpretation:**
 | Grade | AUC Range | What it means | Recommended action |

@@ -28,16 +28,9 @@ Authoritative DNA references:
 
 ---
 
-## Companion Skill — Always Co-Load
+## Code Review & Audit Mode
 
-This skill governs **behavior and experience**. For any task involving building UI, always load it alongside:
-
-| Task | Load alongside this skill |
-|---|---|
-| Building a UI component, artifact, or template | `wrench-design-system` — provides the components and tokens to build with |
-| Reviewing, auditing, or pre-ship checking | Use Part 5 of this skill (Code Review & Audit Mode) — it contains the full checklist, findings format, and agent denylist |
-
-**Rule:** Any time "design", "component", "build", "screen", or "artifact" appears in the task, load `wrench-design-system` alongside this skill.
+This skill governs **behavior and experience**. For reviewing, auditing, or pre-ship checking, use Part 5 of this skill — it contains the full checklist, findings format, and agent denylist. For building UI components, apply the design token baseline in Part 3 (Wrench Design Token Baseline) alongside this skill.
 
 ---
 
@@ -515,7 +508,7 @@ When this skill is triggered during a **PR review, code audit, or frontend sessi
 | Onboarding flow | Minimum fields, time-to-value, progressive disclosure |
 | Notification / toast | Severity, persistence, batching, opt-out path |
 
-For `wrench-plugin` or `wrench-frontend` PRs: check every new string literal, error message, empty state, loading indicator, and user-visible copy block. Then check if the same component or pattern exists in the other repo — cross-repo inconsistencies are 🟠 High findings.
+For `wrench-plugin` or `wrench-frontend` PRs: check every new string literal, error message, empty state, loading indicator, and user-visible copy block. Then check if the same component or pattern exists in the other repo — cross-repo inconsistencies are HIGH findings.
 
 ### Code Anti-Pattern Signals
 
@@ -557,19 +550,19 @@ Output a prioritized findings list:
 ```
 ## UX Audit Findings — [Component / PR / File]
 
-### 🔴 Critical (blocks ship)
+### CRITICAL (blocks ship)
 - [P2] src/components/ErrorBoundary.tsx:47 — Raw error.message shown to user. Rewrite with error attribution framework.
 
-### 🟠 High (fix before merge)
+### HIGH (fix before merge)
 - [P3] src/pages/onboarding/Step2.tsx:23 — "Enrichment job" used in label. Replace with "Contact lookup".
 
-### 🟡 Medium (follow-up ticket)
+### MEDIUM (follow-up ticket)
 - [Gap4] Notification batch logic missing — 5 toasts firing for 5 score updates.
 
-### 🟢 Low / Nice-to-have
+### LOW / Nice-to-have
 - [P6] Onboarding completion animation fires on every login. Should fire once.
 
-### ✅ Passed
+### PASSED
 - Plain language: all strings use approved substitutions
 - Accessibility: all animations include prefers-reduced-motion fallbacks
 ```

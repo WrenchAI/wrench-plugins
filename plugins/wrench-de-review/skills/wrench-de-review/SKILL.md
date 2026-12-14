@@ -95,7 +95,7 @@ three dashboards away.
 ## Phase 6: Tests and evidence
 
 > A PR that trains, retrains or changes the label, features or split of a model, or quotes a model
-> metric, also runs `check-model-health` (`skills/check-model-health/SKILL.md`) and attaches its verdict.
+> metric, must include holdout evaluation results (AUC with confidence interval, positive count) and attach them to the PR.
 
 Require, in the PR:
 

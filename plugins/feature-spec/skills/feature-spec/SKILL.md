@@ -71,7 +71,7 @@ describe the solution in one paragraph, the scope is too large. Split the spec.
 **Format: Given / When / Then. One scenario per criterion.**
 
 This is the contract between product and engineering. Written by the spec author
-(Dan or product) before any engineering conversation begins. Developers can
+(product owner or designated reviewer) before any engineering conversation begins. Developers can
 challenge ACs — they cannot skip them or write their own retroactively.
 
 Every AC must be:
@@ -130,7 +130,7 @@ in one PR and map to specific ACs. No task should exist without an AC.
 
 ```
 Task 1: [Name]
-Owner:             [product owner / engineering owner / role from docs/context/company.md]
+Owner:             [product owner / engineering owner]
 AC coverage:       [AC-1, AC-2]
 Depends on:        [None / Task N]
 Scope estimate:    [Small / Medium / Large]
@@ -256,15 +256,15 @@ Handoff deadline:   [by merge]
 ### 9. Definition of Done
 
 A feature is not done until ALL of the following are true. No exceptions
-without Dan approval logged on this page.
+without designated reviewer approval logged on this page.
 
 - [ ] All acceptance criteria verified in prod (not staging)
 - [ ] All Cypress tests passing in CI — no new skips, retries, or `.only()`
 - [ ] Handoff written on this Notion page for every downstream consumer
 - [ ] Feature flag validated: flag off = old behavior, flag on = new behavior
 - [ ] 7-day post-deploy soak: zero rollbacks, zero linked bugs, zero reports
-      in #assistant-feedback traceable to this feature
-- [ ] UX states (loading, empty, error) verified by Dan or designated reviewer
+      in your feedback channel traceable to this feature
+- [ ] UX states (loading, empty, error) verified by designated reviewer
 - [ ] Data dictionary updated if any schema changed (current data engineering owner, within 5 business days)
 - [ ] Architecture decision recorded if an architectural change was made (current technical decision owner)
 
